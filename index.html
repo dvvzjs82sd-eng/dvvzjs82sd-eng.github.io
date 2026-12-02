@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Medizin-Vokabeltrainer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3EV%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --teal700:#0f766e; --teal800:#115e59; --teal600:#0d9488; --teal50:#f0fdfa; --slate800:#1e293b; --slate600:#475569; --slate500:#64748b; --slate400:#94a3b8; --slate300:#cbd5e1; --slate200:#e2e8f0; --slate100:#f1f5f9; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background:var(--slate100); color:var(--slate800); }
+  .wrap { max-width: 512px; margin: 0 auto; padding: 24px 16px 96px; }
+  h1 { font-size: 1.5rem; margin:0; color:var(--teal800); }
+  .sub { font-size: .85rem; color:var(--slate500); margin: 4px 0 20px; }
+  .cats { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .cat { padding: 6px 12px; border-radius:999px; font-size:.85rem; border:1px solid var(--slate300); background:#fff; color:var(--slate600); cursor:pointer; }
+  .cat.on { background:var(--teal700); color:#fff; border-color:var(--teal700); }
+  .modes { display:flex; gap:8px; margin-bottom:16px; }
+  .mode { flex:1; padding:8px 0; border-radius:12px; font-size:.85rem; font-weight:500; border:1px solid var(--slate300); background:#fff; color:var(--slate600); cursor:pointer; }
+  .mode.on { background:var(--slate800); color:#fff; border-color:var(--slate800); }
+  .card { background:#fff; border-radius:16px; box-shadow:0 4px 6px -1px rgb(0 0 0 / .1); border:1px solid var(--slate200); padding:24px; }
+  .top { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+  .badge { font-size:.7rem; font-weight:600; text-transform:uppercase; letter-spacing:.05em; color:var(--teal700); background:var(--teal50); padding:4px 8px; border-radius:6px; }
+  .count { font-size:.75rem; color:var(--slate400); }
+  .word { font-size:1.3rem; font-weight:600; text-align:center; margin:0 0 24px; }
+  input[type=text] { width:100%; padding:12px 16px; border-radius:12px; border:1px solid var(--slate300); font-size:1rem; color:var(--slate800); outline:none; }
+  input[type=text]:focus { box-shadow:0 0 0 2px var(--teal600); border-color:var(--teal600); }
+  .row { display:flex; gap:8px; margin-top:16px; }
+  .btn { flex:1; padding:10px 0; border-radius:12px; font-size:.95rem; font-weight:500; border:none; cursor:pointer; }
+  .btn.primary { background:var(--teal700); color:#fff; }
+  .btn.dark { background:var(--slate800); color:#fff; }
+  .btn.green { background:#16a34a; color:#fff; }
+  .btn.red { background:#ef4444; color:#fff; }
+  .btn.ghost { background:#fff; border:1px solid var(--slate300); color:var(--slate600); font-size:.85rem; flex:0 0 auto; padding:10px 16px; }
+  .btn.full { width:100%; }
+  .btn.margin-top { margin-top:12px; }
+  .fb { margin-top:12px; padding:12px; border-radius:12px; font-size:.85rem; }
+  .fb.ok { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+  .fb.bad { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+  .choices { display:flex; flex-direction:column; gap:8px; }
+  .choice { padding:12px 16px; border-radius:12px; border:1px solid var(--slate300); background:#fff; color:var(--slate800); text-align:left; font-size:.95rem; cursor:pointer; }
+  .choice.right { background:#f0fdf4; border-color:#4ade80; }
+  .mc-feedback { font-size:.85rem; margin-top:4px; }
+  .mc-feedback.ok { color:#15803d; } .mc-feedback.bad { color:#b91c1c; }
+  .hint { color:var(--slate400); text-align:center; margin-bottom:16px; font-size:.9rem; }
+  .solution { color:var(--teal800); font-weight:500; font-size:1.05rem; margin-bottom:16px; text-align:center; }
+  .stats-toggle { background:none; border:none; color:var(--teal700); font-weight:500; font-size:.85rem; text-decoration:underline; cursor:pointer; padding:0; }
+  .stats { margin-top:12px; background:#fff; border-radius:16px; border:1px solid var(--slate200); box-shadow:0 4px 6px -1px rgb(0 0 0 / .1); padding:20px; font-size:.85rem; color:var(--slate600); }
+  .bar { margin-top:12px; height:8px; background:var(--slate200); border-radius:999px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--teal600); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Medizin-Vokabeltrainer</h1>
+  <p class="sub" id="sub"></p>
+  <div class="cats" id="cats"></div>
+  <div class="modes" id="modes"></div>
+  <div id="main"></div>
+  <div style="margin-top:20px;">
+    <button class="stats-toggle" id="statsBtn">Statistik anzeigen</button>
+    <div class="stats" id="stats" style="display:none"></div>
+  </div>
+</div>
+<script>
+"use strict";
+var VOCAB = [
+  {
+    "de": "Herz",
+    "en": "heart",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Leber",
+    "en": "liver",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Lunge",
+    "en": "lung",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Niere",
+    "en": "kidney",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Wirbelsäule",
+    "en": "spine / vertebral column",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Rippe",
+    "en": "rib",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Schlüsselbein",
+    "en": "clavicle",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Kniescheibe",
+    "en": "patella",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Magen",
+    "en": "stomach",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Blase",
+    "en": "bladder",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Bauchspeicheldrüse",
+    "en": "pancreas",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Milz",
+    "en": "spleen",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Speiseröhre",
+    "en": "esophagus",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Luftröhre",
+    "en": "trachea / windpipe",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Zwerchfell",
+    "en": "diaphragm",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Oberschenkelknochen",
+    "en": "femur",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Hüftbein",
+    "en": "hip bone / pelvis",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Knorpel",
+    "en": "cartilage",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Knochenmark",
+    "en": "bone marrow",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Sehne",
+    "en": "tendon",
+    "cat": "Anatomie"
+  },
+  {
+    "de": "Herzinfarkt",
+    "en": "heart attack / myocardial infarction",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzinsuffizienz",
+    "en": "heart failure",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzrhythmusstörung",
+    "en": "arrhythmia",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Bluthochdruck",
+    "en": "hypertension / high blood pressure",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Arterienverkalkung",
+    "en": "atherosclerosis",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzklappe",
+    "en": "heart valve",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzkatheteruntersuchung",
+    "en": "cardiac catheterization",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Elektrokardiogramm",
+    "en": "electrocardiogram (ECG/EKG)",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzbeutel",
+    "en": "pericardium",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Vorhof",
+    "en": "atrium",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzkammer",
+    "en": "ventricle",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Herzstolpern",
+    "en": "palpitations",
+    "cat": "Kardiologie"
+  },
+  {
+    "de": "Dosierung",
+    "en": "dosage",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Nebenwirkung",
+    "en": "side effect / adverse effect",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Wechselwirkung",
+    "en": "drug interaction",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Blutverdünner",
+    "en": "blood thinner / anticoagulant",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Antibiotikum",
+    "en": "antibiotic",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Schmerzmittel",
+    "en": "painkiller / analgesic",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Verordnung",
+    "en": "prescription",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Einnahme",
+    "en": "intake / administration",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Dosisanpassung",
+    "en": "dose adjustment",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Überdosierung",
+    "en": "overdose",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Wirkstoff",
+    "en": "active ingredient",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Kontraindikation",
+    "en": "contraindication",
+    "cat": "Pharmakologie"
+  },
+  {
+    "de": "Aufnahme (Patient)",
+    "en": "admission",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Entlassung",
+    "en": "discharge",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Krankengeschichte",
+    "en": "medical history",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Behandlungsplan",
+    "en": "treatment plan",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Diagnose",
+    "en": "diagnosis",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Krankheitsverlauf",
+    "en": "course of disease / prognosis",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Blutdruckmessung",
+    "en": "blood pressure measurement",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Röntgenaufnahme",
+    "en": "X-ray",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Befund",
+    "en": "finding / result",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Überweisung",
+    "en": "referral",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Notaufnahme",
+    "en": "emergency room (ER)",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Beatmung",
+    "en": "ventilation / mechanical breathing",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Narkose",
+    "en": "anesthesia",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Wunde",
+    "en": "wound",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Blutung",
+    "en": "bleeding / hemorrhage",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Fieber",
+    "en": "fever",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Schwellung",
+    "en": "swelling",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Atemnot",
+    "en": "shortness of breath / dyspnea",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Schwindel",
+    "en": "dizziness",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Bewusstlosigkeit",
+    "en": "unconsciousness",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Erbrochenes",
+    "en": "vomit",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Durchfall",
+    "en": "diarrhea",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Verstopfung",
+    "en": "constipation",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Schlaganfall",
+    "en": "stroke",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Diabetes mellitus",
+    "en": "diabetes mellitus",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Allergie",
+    "en": "allergy",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Infektion",
+    "en": "infection",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Entzündung",
+    "en": "inflammation",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Impfung",
+    "en": "vaccination",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Laborwerte",
+    "en": "lab results / lab values",
+    "cat": "Klinik"
+  },
+  {
+    "de": "Blutzucker",
+    "en": "blood sugar / blood glucose",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Magengeschwür",
+    "en": "gastric ulcer",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Sodbrennen",
+    "en": "heartburn",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Übelkeit",
+    "en": "nausea",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Leberzirrhose",
+    "en": "liver cirrhosis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Gelbsucht",
+    "en": "jaundice",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Leberentzündung",
+    "en": "hepatitis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Nierenstein",
+    "en": "kidney stone",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Nierenversagen",
+    "en": "kidney failure",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Dialyse",
+    "en": "dialysis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Asthma",
+    "en": "asthma",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Chronisch obstruktive Lungenerkrankung",
+    "en": "COPD / chronic obstructive pulmonary disease",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Lungenentzündung",
+    "en": "pneumonia",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Bronchitis",
+    "en": "bronchitis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Tuberkulose",
+    "en": "tuberculosis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Blutarmut",
+    "en": "anemia / anaemia",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Blutkrebs",
+    "en": "leukemia",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Gerinnungsstörung",
+    "en": "clotting disorder / coagulation disorder",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Schilddrüsenüberfunktion",
+    "en": "hyperthyroidism",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Schilddrüsenunterfunktion",
+    "en": "hypothyroidism",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Gicht",
+    "en": "gout",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Rheumatoide Arthritis",
+    "en": "rheumatoid arthritis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Knochenschwund",
+    "en": "osteoporosis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Morbus Crohn",
+    "en": "Crohn's disease",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Colitis ulcerosa",
+    "en": "ulcerative colitis",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Refluxkrankheit",
+    "en": "reflux disease / GERD",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Bauchschmerzen",
+    "en": "abdominal pain",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Gewichtsverlust",
+    "en": "weight loss",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Wassereinlagerung",
+    "en": "edema / fluid retention",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Husten",
+    "en": "cough",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Auswurf",
+    "en": "sputum",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Keuchen",
+    "en": "wheezing",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Bluthusten",
+    "en": "hemoptysis / coughing up blood",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Atemfrequenz",
+    "en": "respiratory rate",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Sauerstoffsättigung",
+    "en": "oxygen saturation",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Flüssigkeitsmangel",
+    "en": "dehydration",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Auskultation",
+    "en": "auscultation",
+    "cat": "Innere Medizin"
+  },
+  {
+    "de": "Hausarzt",
+    "en": "general practitioner / family doctor",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Arztpraxis",
+    "en": "medical practice / doctor's office",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Termin",
+    "en": "appointment",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Wartezimmer",
+    "en": "waiting room",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Krankschreibung",
+    "en": "sick note / sick leave certificate",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Medikamentenplan",
+    "en": "medication schedule / medication plan",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Vorsorgeuntersuchung",
+    "en": "preventive check-up / screening",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Impfpass",
+    "en": "vaccination record",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "ärztliches Attest",
+    "en": "medical certificate",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Hausbesuch",
+    "en": "home visit",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Anamnese",
+    "en": "medical history / anamnesis",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Vitalzeichen",
+    "en": "vital signs",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Herzschlag pro Minute",
+    "en": "heart rate",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Körpertemperatur",
+    "en": "body temperature",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Body-Mass-Index",
+    "en": "body mass index (BMI)",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Blutabnahme",
+    "en": "blood draw / blood sample collection",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Urinprobe",
+    "en": "urine sample",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Erkältung",
+    "en": "common cold",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Grippe",
+    "en": "flu / influenza",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Halsschmerzen",
+    "en": "sore throat",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Schnupfen",
+    "en": "runny nose / cold",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Kopfschmerzen",
+    "en": "headache",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Rückenschmerzen",
+    "en": "back pain",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Gliederschmerzen",
+    "en": "aching limbs / body aches",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Ohrenschmerzen",
+    "en": "earache",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Verstauchung",
+    "en": "sprain",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Prellung",
+    "en": "bruise / contusion",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Schnittwunde",
+    "en": "laceration / cut",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Sonnenstich",
+    "en": "sunstroke",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Schüttelfrost",
+    "en": "shivering fit / chills",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Raucherentwöhnung",
+    "en": "smoking cessation",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Lebensstil",
+    "en": "lifestyle",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Ernährungsumstellung",
+    "en": "dietary change / diet",
+    "cat": "Allgemeinmedizin"
+  },
+  {
+    "de": "Operation",
+    "en": "surgery / operation",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Notoperation",
+    "en": "emergency surgery",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "chirurgischer Eingriff",
+    "en": "surgical intervention",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "minimalinvasiv",
+    "en": "minimally invasive",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Vollnarkose",
+    "en": "general anesthesia",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "lokale Betäubung",
+    "en": "local anesthesia",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Wundversorgung",
+    "en": "wound care",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Naht",
+    "en": "suture / stitch",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Skalpell",
+    "en": "scalpel",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Tupfer",
+    "en": "swab",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Schiene",
+    "en": "splint",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Gips",
+    "en": "cast",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Blutsperre",
+    "en": "tourniquet",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Wundheilung",
+    "en": "wound healing",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Blutung",
+    "en": "bleeding / hemorrhage",
+    "cat": "Chirurgie & OP"
+  },
+  {
+    "de": "Krankenwagen",
+    "en": "ambulance",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Notruf",
+    "en": "emergency call",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Wiederbelebung",
+    "en": "resuscitation / CPR",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Defibrillator",
+    "en": "defibrillator",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Infusion",
+    "en": "IV drip / infusion",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Spritze",
+    "en": "syringe",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Stethoskop",
+    "en": "stethoscope",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Thermometer",
+    "en": "thermometer",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Blutdruckmessgerät",
+    "en": "blood pressure monitor",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Blutbild",
+    "en": "blood count / complete blood count (CBC)",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "rote Blutkörperchen",
+    "en": "red blood cells / erythrocytes",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "weiße Blutkörperchen",
+    "en": "white blood cells / leukocytes",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Blutplättchen",
+    "en": "platelets / thrombocytes",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Blutplasma",
+    "en": "blood plasma",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Nüchternblutentnahme",
+    "en": "fasting blood draw",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Mikrobiologie",
+    "en": "microbiology",
+    "cat": "Labor & Notfall"
+  },
+  {
+    "de": "Gewebeprobe",
+    "en": "tissue sample / biopsy",
+    "cat": "Labor & Notfall"
+  }
+];
+var STORE_KEY = "medVocabProgressV1";
+
+function loadProgress() {
+  try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : {}; }
+  catch (e) { return {}; }
+}
+function saveProgress(p) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(p)); } catch (e) {}
+}
+function normalize(s) {
+  return s.toLowerCase().trim().replace(/\s*\/\s*/g, "/").replace(/[.,;!?]/g, "");
+}
+function checkAnswer(input, expected) {
+  return expected.split("/").map(function (x) { return normalize(x); }).indexOf(normalize(input)) !== -1;
+}
+function esc(s) { return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+var state = {
+  category: "Alle", mode: "Eingeben", index: 0, answer: "",
+  feedback: null, revealed: false, choices: [], pool: [],
+  sessionCount: 0, sessionCorrect: 0, showStats: false,
+  progress: loadProgress()
+};
+var categories = ["Alle"].concat(Array.from(new Set(VOCAB.map(function (v) { return v.cat; }))));
+
+function buildPool() {
+  var list = state.category === "Alle" ? VOCAB : VOCAB.filter(function (v) { return v.cat === state.category; });
+  var p = state.progress;
+  state.pool = list.slice().sort(function (a, b) {
+    var sa = p[a.de] && p[a.de].known ? 1 : 0, sb = p[b.de] && p[b.de].known ? 1 : 0;
+    if (sa !== sb) return sa - sb;
+    return Math.random() - 0.5;
+  });
+}
+function current() {
+  var pl = state.pool;
+  return pl && pl.length > 0 ? pl[state.index % pl.length] : null;
+}
+function setChoices() {
+  var cur = current();
+  if (!cur || state.mode !== "Multiple Choice") { state.choices = []; return; }
+  var others = VOCAB.filter(function (v) { return v.de !== cur.de && v.cat === cur.cat; })
+    .sort(function () { return Math.random() - 0.5; }).slice(0, 3);
+  state.choices = others.concat([cur]).sort(function () { return Math.random() - 0.5; })
+    .map(function (o) { return o.en; });
+}
+
+function render() {
+  var cur = current();
+  var pl = state.pool;
+  var totalKnown = Object.keys(state.progress).filter(function (k) { return state.progress[k] && state.progress[k].known; }).length;
+  document.getElementById("sub").textContent =
+    "Englische medizinische Fachbegriffe üben · " + totalKnown + " von " + VOCAB.length + " gelernt";
+
+  var cats = document.getElementById("cats");
+  cats.innerHTML = categories.map(function (c) {
+    return '<button class="cat' + (state.category === c ? " on" : "") + '" data-cat="' + esc(c) + '">' + esc(c) + "</button>";
+  }).join("");
+
+  var modes = ["Eingeben", "Multiple Choice", "Karteikarte"];
+  document.getElementById("modes").innerHTML = modes.map(function (m) {
+    return '<button class="mode' + (state.mode === m ? " on" : "") + '" data-mode="' + esc(m) + '">' + esc(m) + "</button>";
+  }).join("");
+
+  var main = document.getElementById("main");
+  if (!cur) { main.innerHTML = ""; return; }
+  var h = '<div class="card">';
+  h += '<div class="top"><span class="badge">' + esc(cur.cat) + '</span><span class="count">' + ((state.index % pl.length) + 1) + " / " + pl.length + "</span></div>";
+  h += '<p class="word">' + esc(cur.de) + "</p>";
+
+  if (state.mode === "Eingeben") {
+    h += '<form id="answerForm"><input type="text" id="answerInput" placeholder="Englische Übersetzung eingeben…" value="' + esc(state.answer) + '">';
+    if (state.feedback !== null) {
+      h += state.feedback
+        ? '<div class="fb ok">Richtig!</div>'
+        : '<div class="fb bad">Falsch. Richtig ist: ' + esc(cur.en) + "</div>";
+    }
+    h += '<div class="row"><button type="submit" class="btn primary">Prüfen</button>' +
+         '<button type="button" id="solveBtn" class="btn ghost">Lösung</button></div></form>';
+  } else if (state.mode === "Multiple Choice" && state.choices.length > 0) {
+    h += '<div class="choices">';
+    state.choices.forEach(function (c) {
+      var cls = "choice";
+      if (state.feedback !== null && checkAnswer(c, cur.en)) cls += " right";
+      h += '<button class="' + cls + '" data-choice="' + esc(c) + '"' + (state.feedback !== null ? " disabled" : "") + ">" + esc(c) + "</button>";
+    });
+    if (state.feedback !== null) {
+      h += '<p class="mc-feedback ' + (state.feedback ? "ok" : "bad") + '">' +
+           (state.feedback ? "Richtig!" : "Richtig wäre: " + esc(cur.en)) + "</p>";
+    }
+    h += "</div>";
+  } else if (state.mode === "Karteikarte") {
+    h += '<div style="text-align:center">';
+    h += state.revealed ? '<p class="solution">' + esc(cur.en) + "</p>" : '<p class="hint">Tippen, um die Lösung zu zeigen.</p>';
+    h += state.revealed
+      ? '<div class="row"><button id="knownBtn" class="btn green">Gewusst</button><button id="unknownBtn" class="btn red">Nicht gewusst</button></div>'
+      : '<button id="flipBtn" class="btn dark full">Umblättern</button>';
+    h += "</div>";
+  }
+  if (state.mode !== "Karteikarte") {
+    h += '<button id="nextBtn" class="btn ghost full margin-top">Weiter</button>';
+  }
+  h += "</div>";
+  main.innerHTML = h;
+
+  var form = document.getElementById("answerForm");
+  if (form) {
+    form.addEventListener("submit", function (e) { e.preventDefault(); submit(state.answer); });
+    document.getElementById("answerInput").addEventListener("input", function (e) { state.answer = e.target.value; });
+    document.getElementById("solveBtn").addEventListener("click", function () { submit(cur.en); });
+  }
+  document.querySelectorAll(".choice").forEach(function (b) {
+    b.addEventListener("click", function () { submit(b.getAttribute("data-choice")); });
+  });
+  var flip = document.getElementById("flipBtn");
+  if (flip) flip.addEventListener("click", function () { state.revealed = true; render(); });
+  var kb = document.getElementById("knownBtn");
+  if (kb) kb.addEventListener("click", function () { markKnown(true); });
+  var ub = document.getElementById("unknownBtn");
+  if (ub) ub.addEventListener("click", function () { markKnown(false); });
+  var nb = document.getElementById("nextBtn");
+  if (nb) nb.addEventListener("click", next);
+}
+
+function submit(inputValue) {
+  var cur = current();
+  if (!cur || state.feedback !== null) return;
+  var ok = checkAnswer(inputValue, cur.en);
+  state.feedback = ok;
+  state.sessionCount++;
+  if (ok) state.sessionCorrect++;
+  var prev = state.progress[cur.de] || { known: false, streak: 0, tries: 0 };
+  state.progress[cur.de] = {
+    known: ok ? (prev.streak || 0) >= 1 : false,
+    streak: ok ? (prev.streak || 0) + 1 : 0,
+    tries: (prev.tries || 0) + 1
+  };
+  saveProgress(state.progress);
+  render();
+}
+function markKnown(known) {
+  var cur = current();
+  if (!cur) return;
+  var prev = state.progress[cur.de] || { known: false, streak: 0, tries: 0 };
+  state.progress[cur.de] = { known: known, streak: known ? 1 : 0, tries: (prev.tries || 0) + 1 };
+  saveProgress(state.progress);
+  next();
+}
+function next() {
+  var pl = state.pool;
+  state.index = (state.index + 1) % pl.length;
+  state.answer = ""; state.feedback = null; state.revealed = false; state.choices = [];
+  if (state.mode === "Multiple Choice") setChoices();
+  render();
+}
+function resetRound() {
+  buildPool();
+  state.index = 0; state.answer = ""; state.feedback = null; state.revealed = false; state.choices = [];
+  if (state.mode === "Multiple Choice") setChoices();
+}
+document.getElementById("cats").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-cat]");
+  if (!b) return;
+  state.category = b.getAttribute("data-cat");
+  resetRound(); render();
+});
+document.getElementById("modes").addEventListener("click", function (e) {
+  var b = e.target.closest("[data-mode]");
+  if (!b) return;
+  state.mode = b.getAttribute("data-mode");
+  resetRound(); render();
+});
+document.getElementById("statsBtn").addEventListener("click", function () {
+  state.showStats = !state.showStats;
+  renderStats();
+});
+function renderStats() {
+  var btn = document.getElementById("statsBtn");
+  var box = document.getElementById("stats");
+  btn.textContent = state.showStats ? "Statistik ausblenden" : "Statistik anzeigen";
+  box.style.display = state.showStats ? "block" : "none";
+  if (!state.showStats) return;
+  var totalKnown = Object.keys(state.progress).filter(function (k) { return state.progress[k] && state.progress[k].known; }).length;
+  var acc = state.sessionCount > 0 ? Math.round((state.sessionCorrect / state.sessionCount) * 100) : 0;
+  box.innerHTML = "<p>Diese Sitzung: " + state.sessionCount + " Abfragen, " + acc + " % richtig.</p>" +
+    "<p>Insgesamt gelernt: " + totalKnown + " von " + VOCAB.length + " Vokabeln.</p>" +
+    '<div class="bar"><div style="width:' + Math.round((totalKnown / VOCAB.length) * 100) + '%"></div></div>';
+}
+
+buildPool();
+setChoices();
+render();
+renderStats();
+</script>
+</body>
+</html>
