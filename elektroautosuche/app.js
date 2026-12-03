@@ -116,3 +116,7 @@ resetBtn.addEventListener("click", resetFilters);
 
 initFilters();
 render();
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
