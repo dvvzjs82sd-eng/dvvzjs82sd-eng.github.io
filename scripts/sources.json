@@ -1,0 +1,9 @@
+{
+  "description": "Evidenzbasierte Quellen fuer die automatische Datenaktualisierung. Das Update-Skript liest jede Quelle, extrahiert strukturierte Fahrzeugdaten (JSON-LD/Schema.org Vehicle) und uebernimmt sie nach Validierung in elektroautosuche/data.json. Nicht parsebare Quellen werden uebersprungen.",
+  "sources": [
+    { "name": "EV Database", "url": "https://ev-database.org/" },
+    { "name": "ADAC E-Auto Testberichte", "url": "https://www.adac.de/rund-ums-fahrzeug/elektromobilitaet/" },
+    { "name": "KBA Fahrzeugzulassungen", "url": "https://www.kba.de/DE/Statistik/Fahrzeuge/fahrzeuge_node.html" },
+    { "name": "auto motor und sport E-Auto Uebersicht", "url": "https://www.auto-motor-und-sport.de/elektroauto/" }
+  ]
+}

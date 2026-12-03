@@ -11,6 +11,10 @@ const resetBtn = document.getElementById("reset");
 const carGrid = document.getElementById("carGrid");
 const resultCount = document.getElementById("resultCount");
 const noResults = document.getElementById("noResults");
+const standEl = document.getElementById("stand");
+const refreshBtn = document.getElementById("refresh");
+
+let activeCars = CARS;
 
 function formatPrice(value) {
   return new Intl.NumberFormat("de-DE", {
@@ -30,8 +34,8 @@ function fillSelect(select, values) {
 }
 
 function initFilters() {
-  const brands = [...new Set(CARS.map((car) => car.brand))].sort();
-  const bodyTypes = [...new Set(CARS.map((car) => car.bodyType))].sort();
+  const brands = [...new Set(activeCars.map((car) => car.brand))].sort();
+  const bodyTypes = [...new Set(activeCars.map((car) => car.bodyType))].sort();
   fillSelect(brandSelect, brands);
   fillSelect(bodyTypeSelect, bodyTypes);
   updateOutputs();
@@ -51,7 +55,7 @@ function getFilteredCars() {
   const sort = sortSelect.value;
   const onlyFunded = onlyFundedInput.checked;
 
-  const filtered = CARS.filter((car) => {
+  const filtered = activeCars.filter((car) => {
     const matchesQuery =
       !query ||
       `${car.brand} ${car.model}`.toLowerCase().includes(query);
@@ -145,8 +149,39 @@ sortSelect.addEventListener("change", render);
 onlyFundedInput.addEventListener("change", render);
 resetBtn.addEventListener("click", resetFilters);
 
-initFilters();
-render();
+function setStand(text) {
+  standEl.textContent = text;
+}
+
+function isValidFeed(data) {
+  return data && Array.isArray(data.cars) && data.cars.length > 0 &&
+    data.cars.every((c) => c && typeof c.brand === "string" && typeof c.model === "string" && Number.isFinite(c.price) && Number.isFinite(c.range));
+}
+
+async function loadCars() {
+  setStand("Aktualisiere Daten …");
+  try {
+    const res = await fetch(`data.json?t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const feed = await res.json();
+    if (!isValidFeed(feed)) throw new Error("Feed ungueltig");
+    activeCars = feed.cars;
+    const when = feed.updatedAt ? new Date(feed.updatedAt).toLocaleString("de-DE") : "unbekannt";
+    setStand(`Stand: ${when} · ${feed.cars.length} Fahrzeuge · ${feed.source || "Quelle unbekannt"}`);
+  } catch {
+    activeCars = CARS;
+    setStand(`Offline-Modus: gebundelte Daten (${CARS.length} Fahrzeuge) – naechster Start aktualisiert erneut`);
+  }
+  initFilters();
+  render();
+}
+
+refreshBtn.addEventListener("click", loadCars);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") loadCars();
+});
+
+loadCars();
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("sw.js");
