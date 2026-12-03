@@ -6,6 +6,7 @@ const minRangeInput = document.getElementById("minRange");
 const maxPriceOut = document.getElementById("maxPriceOut");
 const minRangeOut = document.getElementById("minRangeOut");
 const sortSelect = document.getElementById("sort");
+const onlyFundedInput = document.getElementById("onlyFunded");
 const resetBtn = document.getElementById("reset");
 const carGrid = document.getElementById("carGrid");
 const resultCount = document.getElementById("resultCount");
@@ -48,6 +49,7 @@ function getFilteredCars() {
   const maxPrice = Number(maxPriceInput.value);
   const minRange = Number(minRangeInput.value);
   const sort = sortSelect.value;
+  const onlyFunded = onlyFundedInput.checked;
 
   const filtered = CARS.filter((car) => {
     const matchesQuery =
@@ -57,7 +59,8 @@ function getFilteredCars() {
     const matchesBodyType = !bodyType || car.bodyType === bodyType;
     const matchesPrice = car.price <= maxPrice;
     const matchesRange = car.range >= minRange;
-    return matchesQuery && matchesBrand && matchesBodyType && matchesPrice && matchesRange;
+    const matchesFunded = !onlyFunded || car.foerderung;
+    return matchesQuery && matchesBrand && matchesBodyType && matchesPrice && matchesRange && matchesFunded;
   });
 
   const sorters = {
@@ -70,18 +73,44 @@ function getFilteredCars() {
   return filtered.sort(sorters[sort]);
 }
 
+function commonsMediaSearch(term) {
+  return `https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(term)}&title=Special:MediaSearch&type=image`;
+}
+
+function commonsCategory(brand, model) {
+  const name = encodeURIComponent(`${brand} ${model}`).replace(/%20/g, "_");
+  return `https://commons.wikimedia.org/wiki/Category:${name}`;
+}
+
+function badgesHtml(car) {
+  let html = `<span class="badge badge-bev">100 % elektrisch (BEV)</span>`;
+  if (car.foerderung) {
+    html += `<span class="badge badge-foerderung">Förderfähig</span>`;
+  }
+  if (car.aktion) {
+    html += `<span class="badge badge-aktion">${car.aktion}</span>`;
+  }
+  return html;
+}
+
 function render() {
   const cars = getFilteredCars();
   carGrid.innerHTML = "";
 
   for (const car of cars) {
+    const fullName = `${car.brand} ${car.model}`;
     const card = document.createElement("article");
     card.className = "car-card";
     card.innerHTML = `
       <span class="brand">${car.brand}</span>
-      <h2>${car.model}</h2>
+      <h2><a href="${commonsCategory(car.brand, car.model)}" target="_blank" rel="noopener noreferrer" title="Fotos auf Wikimedia Commons">${car.model}</a></h2>
+      <div class="badges">${badgesHtml(car)}</div>
       <span class="body-type">${car.bodyType}</span>
       <span class="price">${formatPrice(car.price)}</span>
+      <p class="photos">
+        <a href="${commonsMediaSearch(`${fullName} exterior`)}" target="_blank" rel="noopener noreferrer">Außenansichten</a>
+        <a href="${commonsMediaSearch(`${fullName} interior`)}" target="_blank" rel="noopener noreferrer">Innenansichten</a>
+      </p>
       <ul>
         <li><strong>${car.range} km</strong>Reichweite (WLTP)</li>
         <li><strong>${car.power} kW</strong>Leistung</li>
@@ -102,6 +131,7 @@ function resetFilters() {
   maxPriceInput.value = maxPriceInput.max;
   minRangeInput.value = minRangeInput.min;
   sortSelect.value = "name-asc";
+  onlyFundedInput.checked = false;
   updateOutputs();
   render();
 }
@@ -112,6 +142,7 @@ bodyTypeSelect.addEventListener("change", render);
 maxPriceInput.addEventListener("input", () => { updateOutputs(); render(); });
 minRangeInput.addEventListener("input", () => { updateOutputs(); render(); });
 sortSelect.addEventListener("change", render);
+onlyFundedInput.addEventListener("change", render);
 resetBtn.addEventListener("click", resetFilters);
 
 initFilters();

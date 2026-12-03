@@ -81,6 +81,12 @@ body {
   accent-color: var(--accent);
 }
 
+.filter-group input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+}
+
 .filter-group output {
   color: var(--text);
   font-weight: 600;
@@ -125,6 +131,56 @@ body {
 .car-card h2 {
   margin: 0;
   font-size: 1.15rem;
+}
+
+.car-card h2 a {
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 2px solid var(--accent);
+}
+
+.car-card h2 a:hover {
+  color: var(--accent);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-bev {
+  background: #14532d;
+  color: #86efac;
+}
+
+.badge-foerderung {
+  background: #1e3a8a;
+  color: #93c5fd;
+}
+
+.badge-aktion {
+  background: #7c2d12;
+  color: #fdba74;
+}
+
+.photos {
+  margin: 0;
+  font-size: 0.85rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.photos a {
+  color: var(--accent);
 }
 
 .car-card .brand {
