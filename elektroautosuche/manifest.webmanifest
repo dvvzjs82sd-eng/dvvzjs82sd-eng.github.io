@@ -1,6 +1,6 @@
 {
-  "name": "Elektroautosuche",
-  "short_name": "Elektroautosuche",
+  "name": "Auto-Elektro-Such-App",
+  "short_name": "Auto-Elektro-Such-App",
   "description": "Suche und filtere Elektroautos nach Marke, Karosserie, Preis und Reichweite.",
   "lang": "de",
   "start_url": "./index.html",

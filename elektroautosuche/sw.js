@@ -1,4 +1,4 @@
-const CACHE = "eas-v3";
+const CACHE = "eas-v4";
 const SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./data.js", "./data.json", "./manifest.webmanifest", "./icons/icon.svg", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
