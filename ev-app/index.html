@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="E-Auto Finder">
+<meta name="theme-color" content="#065f46">
+<title>E-Auto Finder – Familien-Elektroautos unter 100.000 €</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>⚡ E-Auto Finder</h1>
+      <p class="sub">Familienfreundliche Elektroautos unter 100.000 € – mit Förderhinweisen, sortiert nach deinen Kriterien.</p>
+    </div>
+  </header>
+
+  <div class="status" id="status">
+    <span id="stand">Lade Daten …</span>
+    <button class="btn ghost" id="refresh" type="button">Jetzt aktualisieren</button>
+  </div>
+
+  <div class="sortbar" id="sortbar" role="tablist" aria-label="Sortierung">
+    <button class="chip on" data-sort="empfehlung" type="button">Empfehlung</button>
+    <button class="chip" data-sort="preis" type="button">Preis</button>
+    <button class="chip" data-sort="familie" type="button">Familienfreundlichkeit</button>
+    <button class="chip" data-sort="ausstattung" type="button">Ausstattung</button>
+    <button class="chip" data-sort="reichweite" type="button">Reichweite</button>
+    <button class="chip" data-sort="ladezeit" type="button">Ladezeit</button>
+  </div>
+
+  <main id="liste" aria-live="polite"></main>
+
+  <footer class="foot">
+    <p id="hinweis"></p>
+    <p id="foerderung"></p>
+    <p class="quelle">Fotos: Wikimedia Commons (CC BY / CC BY-SA). Die Liste wird beim Öffnen automatisch aktualisiert, sobald sie älter als 5 Tage ist.</p>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
