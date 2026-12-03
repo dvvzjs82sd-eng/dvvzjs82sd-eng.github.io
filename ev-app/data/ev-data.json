@@ -1,0 +1,206 @@
+{
+  "stand": "2026-01",
+  "maxPreisEUR": 100000,
+  "hinweis": "Alle Angaben sind unverbindliche Richtwerte (Herstellerangaben, Deutschland, Stand 2026-01) und aendern sich haeufig. Massgeblich sind die Angaben des Herstellers bzw. Haendlers.",
+  "foerderungAllgemein": "Aktuell in Deutschland: keine staatliche Kaufpraemie (Umweltbonus ausgelaufen). Verfuegbar sind u. a. 10 Jahre Kfz-Steuerbefreiung fuer BEV, die 0,25-%-Dienstwagenregelung (bis 60.000 EUR Bruttolistenpreis), die THG-Praemie sowie Hersteller- und Haendlerrabatte.",
+  "modelle": [
+    {
+      "id": "vw-id7-tourer",
+      "name": "VW ID.7 Tourer Pro S",
+      "hersteller": "Volkswagen",
+      "preisAbEUR": 54000,
+      "reichweiteKmWLTP": 615,
+      "ladezeit10_80Min": 28,
+      "ladeleistungKW": 135,
+      "kofferraumL": 545,
+      "sitze": 5,
+      "scores": { "familie": 92, "ausstattung": 90 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie, Herstellerrabatte",
+      "bilder": [
+        { "label": "Aussen", "datei": "2023 Volkswagen ID.7 Pro S Tourer front.jpg" },
+        { "label": "Innenraum", "datei": "2024 Volkswagen ID.7 77kWh Pro (Interior).jpg" }
+      ],
+      "link": "https://www.volkswagen.de/de/modelle/id7-tourer.html"
+    },
+    {
+      "id": "vw-id4",
+      "name": "VW ID.4 Pro",
+      "hersteller": "Volkswagen",
+      "preisAbEUR": 40000,
+      "reichweiteKmWLTP": 550,
+      "ladezeit10_80Min": 30,
+      "ladeleistungKW": 135,
+      "kofferraumL": 543,
+      "sitze": 5,
+      "scores": { "familie": 85, "ausstattung": 82 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie",
+      "bilder": [
+        { "label": "Aussen", "datei": "The frontview of Volkswagen ID.4.jpg" },
+        { "label": "Innenraum", "datei": "The interior of Volkswagen ID.4.jpg" }
+      ],
+      "link": "https://www.volkswagen.de/de/modelle/id4.html"
+    },
+    {
+      "id": "skoda-enyaq",
+      "name": "Skoda Enyaq 85",
+      "hersteller": "Skoda",
+      "preisAbEUR": 45000,
+      "reichweiteKmWLTP": 590,
+      "ladezeit10_80Min": 28,
+      "ladeleistungKW": 135,
+      "kofferraumL": 585,
+      "sitze": 5,
+      "scores": { "familie": 88, "ausstattung": 80 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie",
+      "bilder": [
+        { "label": "Aussen", "datei": "Škoda Enyaq - front view.jpg" },
+        { "label": "Innenraum", "datei": "Škoda Enyaq - interior 01.jpg" }
+      ],
+      "link": "https://www.skoda-auto.de/modelle/enyaq"
+    },
+    {
+      "id": "hyundai-ioniq5",
+      "name": "Hyundai Ioniq 5 Long Range",
+      "hersteller": "Hyundai",
+      "preisAbEUR": 45000,
+      "reichweiteKmWLTP": 570,
+      "ladezeit10_80Min": 18,
+      "ladeleistungKW": 350,
+      "kofferraumL": 527,
+      "sitze": 5,
+      "scores": { "familie": 78, "ausstattung": 88 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie, V2L (bidirektionales Laden)",
+      "bilder": [
+        { "label": "Aussen", "datei": "2023 Hyundai Ioniq 5 Signature Front.jpg" },
+        { "label": "Innenraum", "datei": "2023 Hyundai Ioniq 5 Signature Interior.jpg" }
+      ],
+      "link": "https://www.hyundai.de/modelle/ioniq-5.html"
+    },
+    {
+      "id": "kia-ev9",
+      "name": "Kia EV9 GT-Line",
+      "hersteller": "Kia",
+      "preisAbEUR": 64000,
+      "reichweiteKmWLTP": 530,
+      "ladezeit10_80Min": 24,
+      "ladeleistungKW": 350,
+      "kofferraumL": 828,
+      "sitze": 7,
+      "scores": { "familie": 97, "ausstattung": 90 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie",
+      "bilder": [
+        { "label": "Aussen", "datei": "Kia EV9 GT-Line IMG 2595.jpg" },
+        { "label": "Innenraum", "datei": "Kia EV9 GT-Line - interior view.jpg" }
+      ],
+      "link": "https://www.kia.com/de/modelle/ev9.html"
+    },
+    {
+      "id": "tesla-model-y",
+      "name": "Tesla Model Y Long Range",
+      "hersteller": "Tesla",
+      "preisAbEUR": 45000,
+      "reichweiteKmWLTP": 620,
+      "ladezeit10_80Min": 25,
+      "ladeleistungKW": 250,
+      "kofferraumL": 854,
+      "sitze": 5,
+      "scores": { "familie": 82, "ausstattung": 92 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie, Supercharger-Netz",
+      "bilder": [
+        { "label": "Aussen", "datei": "2025 Tesla Model Y RWD front.jpg" },
+        { "label": "Innenraum", "datei": "Tesla Model Y 2025 interior.jpg" }
+      ],
+      "link": "https://www.tesla.com/de_DE/model-y"
+    },
+    {
+      "id": "bmw-ix1",
+      "name": "BMW iX1 xDrive30",
+      "hersteller": "BMW",
+      "preisAbEUR": 48000,
+      "reichweiteKmWLTP": 440,
+      "ladezeit10_80Min": 30,
+      "ladeleistungKW": 150,
+      "kofferraumL": 490,
+      "sitze": 5,
+      "scores": { "familie": 72, "ausstattung": 90 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie",
+      "bilder": [
+        { "label": "Aussen", "datei": "BMW iX1 IMG 5594.jpg" },
+        { "label": "Innenraum", "datei": "BMW U11 BEV iX1 xDrive30 M Sport Sensatec Mocha (1).jpg" }
+      ],
+      "link": "https://www.bmw.de/de/modelle/ix1.html"
+    },
+    {
+      "id": "mercedes-eqb",
+      "name": "Mercedes-Benz EQB 250+",
+      "hersteller": "Mercedes-Benz",
+      "preisAbEUR": 52000,
+      "reichweiteKmWLTP": 470,
+      "ladezeit10_80Min": 35,
+      "ladeleistungKW": 128,
+      "kofferraumL": 495,
+      "sitze": 5,
+      "scores": { "familie": 88, "ausstattung": 92 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie, 7 Sitze optional",
+      "bilder": [
+        { "label": "Aussen", "datei": "The frontview of Mercedes-Benz EQB 250 (X243).jpg" },
+        { "label": "Innenraum", "datei": "2022 Mercedes-Benz EQB interior.jpg" }
+      ],
+      "link": "https://www.mercedes-benz.de/passengercars/models/ suv/eqb.html"
+    },
+    {
+      "id": "renault-scenic",
+      "name": "Renault Scenic E-Tech 220",
+      "hersteller": "Renault",
+      "preisAbEUR": 42000,
+      "reichweiteKmWLTP": 620,
+      "ladezeit10_80Min": 30,
+      "ladeleistungKW": 150,
+      "kofferraumL": 545,
+      "sitze": 5,
+      "scores": { "familie": 86, "ausstattung": 84 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie, Google-integriertes Infotainment",
+      "bilder": [
+        { "label": "Aussen", "datei": "Renault Scénic E-Tech Electric 220 Long Range Techno – f 30062024.jpg" },
+        { "label": "Aussen (Detail)", "datei": "Renault Scénic E-Tech IMG 9977.jpg" }
+      ],
+      "link": "https://www.renault.de/elektro/modelle/scenic-e-tech.html"
+    },
+    {
+      "id": "peugeot-e3008",
+      "name": "Peugeot e-3008 Long Range",
+      "hersteller": "Peugeot",
+      "preisAbEUR": 47000,
+      "reichweiteKmWLTP": 700,
+      "ladezeit10_80Min": 30,
+      "ladeleistungKW": 160,
+      "kofferraumL": 520,
+      "sitze": 5,
+      "scores": { "familie": 84, "ausstattung": 84 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie, i-Cockpit",
+      "bilder": [
+        { "label": "Aussen", "datei": "Peugeot e-3008 Auto Zuerich 2023 1X7A1012.jpg" },
+        { "label": "Innenraum", "datei": "Peugeot e-3008 Auto Zuerich 2023 1X7A1333.jpg" }
+      ],
+      "link": "https://www.peugeot.de/modelle/e-3008.html"
+    },
+    {
+      "id": "audi-q4",
+      "name": "Audi Q4 e-tron 45 quattro",
+      "hersteller": "Audi",
+      "preisAbEUR": 48000,
+      "reichweiteKmWLTP": 540,
+      "ladezeit10_80Min": 28,
+      "ladeleistungKW": 135,
+      "kofferraumL": 520,
+      "sitze": 5,
+      "scores": { "familie": 80, "ausstattung": 90 },
+      "foerderung": "10 J. Kfz-Steuer frei, 0,25 % Dienstwagen, THG-Praemie",
+      "bilder": [
+        { "label": "Aussen", "datei": "Audi Q4 e-tron 50 quattro – f 22012023.jpg" },
+        { "label": "Innenraum", "datei": "2022 Audi Q4 e-tron interior.jpg" }
+      ],
+      "link": "https://www.audi.de/de/modelle/q4-e-tron.html"
+    }
+  ]
+}
